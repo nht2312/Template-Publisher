@@ -1,0 +1,22 @@
+{
+  "name": "template-publisher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Template Publisher — automate previews, WebP conversion, and clean zips for NesaDev",
+  "scripts": {
+    "postinstall": "PLAYWRIGHT_BROWSERS_PATH=\"$PWD/.playwright-browsers\" playwright install chromium",
+    "preview": "node publish.mjs preview",
+    "preview:all": "node publish.mjs preview --all",
+    "zip": "node publish.mjs zip",
+    "zip:all": "node publish.mjs zip --all",
+    "publish": "node publish.mjs publish",
+    "publish:all": "node publish.mjs publish --all"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "http-server": "^14.1.1",
+    "playwright": "^1.52.0",
+    "sharp": "^0.34.1"
+  }
+}
