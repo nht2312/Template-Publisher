@@ -134,7 +134,11 @@ function printZipSummary(results) {
   console.log('\nZip summary');
   console.log(`  projects: ${results.length}`);
   for (const result of results) {
+    const m = result.metadata;
     console.log(`  ${result.project}: ${result.fileCount} files`);
+    console.log(`    name: ${m.product_name}`);
+    console.log(`    desc: ${m.short_description}`);
+    console.log(`    keywords: ${m.keywords}`);
   }
 }
 

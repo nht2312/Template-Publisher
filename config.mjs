@@ -9,6 +9,7 @@ export const workspaceRoot = path.resolve(toolRoot, '..');
 export const outputRoot = path.join(toolRoot, '_output');
 export const previewsDir = path.join(outputRoot, 'previews');
 export const zipsDir = path.join(outputRoot, 'zips');
+export const metadataDir = path.join(outputRoot, 'metadata');
 export const playwrightBrowsersPath = path.join(toolRoot, '.playwright-browsers');
 
 // Keep Playwright browsers inside template-publisher/ for consistent installs.

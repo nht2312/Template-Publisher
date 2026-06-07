@@ -5,9 +5,11 @@ import archiver from 'archiver';
 import {
   ensureOutputDirs,
   isZipExcluded,
+  metadataDir,
   workspaceRoot,
   zipOutputPath,
 } from './config.mjs';
+import { extractMetadata } from './metadata.mjs';
 
 function walkProjectFiles(projectDir, projectName, files = []) {
   const entries = fs.readdirSync(projectDir, { withFileTypes: true });
@@ -40,8 +42,12 @@ export async function zipProject(projectName, { inPlace = false, log = console.l
   }
 
   ensureOutputDirs();
+  fs.mkdirSync(metadataDir, { recursive: true });
   const outputPath = zipOutputPath(projectName);
   const files = walkProjectFiles(projectDir, projectName);
+
+  const metadata = extractMetadata(projectName);
+  const metadataContent = JSON.stringify(metadata, null, 2);
 
   await new Promise((resolve, reject) => {
     const output = fs.createWriteStream(outputPath);
@@ -57,8 +63,13 @@ export async function zipProject(projectName, { inPlace = false, log = console.l
       archive.file(file.absolutePath, { name: file.archivePath });
     }
 
+    archive.append(metadataContent, { name: `${projectName}/_metadata.json` });
+
     archive.finalize();
   });
+
+  const metadataFilePath = path.join(metadataDir, `${projectName}.json`);
+  fs.writeFileSync(metadataFilePath, metadataContent);
 
   if (inPlace) {
     const rootZipPath = path.join(workspaceRoot, `${projectName}.zip`);
@@ -72,6 +83,7 @@ export async function zipProject(projectName, { inPlace = false, log = console.l
     project: projectName,
     outputPath,
     fileCount: files.length,
+    metadata,
   };
 }
 
